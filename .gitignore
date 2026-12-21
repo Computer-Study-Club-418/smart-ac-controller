@@ -1,0 +1,18 @@
+# 環境変数
+.env
+.env.*
+!.env.example
+
+# OS関連
+.DS_Store
+Thumbs.db
+
+# エディタ関連
+.vscode/
+.idea/
+
+# Node.js関連
+node_modules/
+
+# ログファイル
+*.log
