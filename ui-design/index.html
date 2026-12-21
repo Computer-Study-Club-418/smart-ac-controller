@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エアコン操作アプリ ガラスUI</title>
+<meta name="claude:search" content="エアコンの遠隔操作と室内の温度・湿度表示を行うスマートフォンアプリのUIモックアップ。スマホのフレームの中に室内画面とエアコン設定画面が並び、フッター、設定ボタン、モード切替、電源トグルが半透明のすりガラス素材で描かれ、設定温度は半円のグラデーションゲージで表示される。エアコン画面の背景はモードごとの淡い色の線形グラデーションになり、運転中は右上と左下に光のような正弦波が流れる。室温の通知は家の煙突から出る煙と角丸の通知カードで表示する。室内画面は家のイラストの中に温度と湿度を表示する。設定温度の変更、暖房・冷房・除湿の切替、電源のオンオフ、室温デモの調整ができる。グラスモーフィズムのIoTスマートホームアプリ。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:light-dark(#f8fafd,#0b141b);
+  --dot:light-dark(#d5dde6,#1d2a35);
+  --ink:light-dark(#33475b,#e4eef6);
+  --sub:light-dark(#6b7f92,#9fb3c4);
+  --s1:light-dark(#eef4ff,#0d1a26);
+  --s2:light-dark(#e8fbff,#0f2430);
+  --g-bg:light-dark(rgba(255,255,255,.38),rgba(255,255,255,.07));
+  --g-bg2:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12));
+  --g-line:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.16));
+  --g-hi:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.22));
+  --g-shadow:light-dark(rgba(40,90,150,.14),rgba(0,0,0,.45));
+  --blue:#4f8fe6;
+  --heat:#f07c7c;--cool:#4f8fe6;--dry:#3fc48d;
+  --accent:var(--cool);
+}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg) radial-gradient(var(--dot) 1.2px,transparent 1.3px) 0 0/22px 22px;color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+
+.page{max-width:1240px;margin:0 auto;padding:40px 20px 64px}
+.intro{display:flex;flex-wrap:wrap;gap:16px 48px;align-items:end;justify-content:space-between;margin-bottom:32px}
+h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0;font-weight:800}
+.intro p{margin:10px 0 0;max-width:62ch;color:var(--sub)}
+.legend{display:flex;flex-wrap:wrap;gap:8px;max-width:520px}
+.legend span{font-size:13px;padding:6px 12px;border-radius:99px;background:var(--g-bg2);border:1px solid var(--g-line);box-shadow:0 2px .3px var(--g-shadow)}
+
+.stage{display:flex;flex-wrap:wrap;gap:40px 56px;justify-content:center;align-items:flex-start}
+.col{display:grid;gap:14px;justify-items:center}
+.cap{font-size:14px;color:var(--sub)}
+
+/* ---------- phone ---------- */
+.phone{width:340px;max-width:100%;aspect-ratio:340/720;padding:12px;border-radius:54px;background:#0c0c0e;box-shadow:0 0 0 2px #3a3a3e,0 4px .5px rgba(20,40,70,.35);position:relative}
+.phone::before,.phone::after{content:"";position:absolute;left:-4px;width:4px;border-radius:2px 0 0 2px;background:#2a2a2e}
+.phone::before{top:120px;height:56px}.phone::after{top:190px;height:56px}
+.screen{position:relative;height:100%;border-radius:42px;overflow:hidden;background:linear-gradient(180deg,var(--s1),var(--s2));isolation:isolate}
+.screen[data-mode=heat]{--accent:var(--heat);--wave:#f59a77}
+.screen[data-mode=cool]{--accent:var(--cool);--wave:#6ea7ea}
+.screen[data-mode=dry]{--accent:var(--dry);--wave:#5cc79a}
+
+/* backgrounds: linear gradients, the AC one follows the mode */
+.track{position:relative}
+.bgs{position:absolute;inset:0;pointer-events:none}
+.bg{position:absolute;top:0;bottom:0;width:50%}
+.bg.home{left:0;background:linear-gradient(to top,#e3eef7 0%,#eef4fa 50%,#f9fbfd 100%)}
+.bg.ac{left:50%;overflow:hidden}
+.bg.ac>i{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.bg.ac .heat{background:linear-gradient(to top,#f3e2da 0%,#f8eee9 50%,#fbf8f6 100%)}
+.bg.ac .cool{background:linear-gradient(to top,#dde6f1 0%,#ebf0f7 50%,#f8fafc 100%)}
+.bg.ac .dry{background:linear-gradient(to top,#dcebe4 0%,#eaf3ee 50%,#f7faf8 100%)}
+.screen[data-mode=heat] .bg.ac .heat,.screen[data-mode=cool] .bg.ac .cool,.screen[data-mode=dry] .bg.ac .dry{opacity:1}
+.view{position:relative}
+
+/* translucent light waves (sine) at the top-right and bottom-left while running */
+.light{position:absolute;width:360px;height:116px;opacity:0;transition:opacity 1.4s ease;overflow:visible;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent);mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.light.tr{top:70px;right:-124px;rotate:45deg}
+.light.bl{bottom:76px;left:-124px;rotate:45deg}
+.screen.on .light{opacity:1}
+.light path{fill:none;stroke-linecap:round;transition:stroke 1s}
+.light .halo{stroke:var(--wave);stroke-width:10;opacity:.28}
+.light .core{stroke:color-mix(in srgb,var(--wave) 40%,#fff);stroke-width:1.6;opacity:.95}
+.sw{animation:drift linear infinite;animation-play-state:paused}
+.screen.on .sw{animation-play-state:running}
+@keyframes drift{to{transform:translateX(var(--l))}}
+@media (prefers-reduced-motion:reduce){.sw{animation:none}}
+
+/* house on the home view */
+.house{position:relative;width:296px;max-width:none;margin:0 -10px;aspect-ratio:300/250}
+.house>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px .3px rgba(60,110,170,.25))}
+.house .line{fill:none;stroke:#82a8d4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.house .in{position:absolute;left:22%;right:22%;top:29%;bottom:15%;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center}
+.house .label{font-size:13px;font-weight:700}
+.house .big b{font-size:56px}
+.hero{position:relative;width:276px;max-width:100%;margin:48px auto 4px;padding-top:96px}
+.smoke{position:absolute;inset:0;pointer-events:none}
+.smoke.show .note{pointer-events:auto}
+.puff{position:absolute;left:207px;top:120px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1.5px .3px rgba(60,100,150,.18);opacity:0}
+.smoke.show .puff{animation:puff 3s ease-out infinite}
+.puff:nth-child(2){animation-delay:-1s!important}.puff:nth-child(3){animation-delay:-2s!important}
+@keyframes puff{0%{transform:translateY(0) scale(.3);opacity:0}25%{opacity:.95}100%{transform:translate(-4px,-40px) scale(1.4);opacity:0}}
+.note{position:absolute;left:0;right:0;top:0;border-radius:24px;padding:12px 12px 12px 16px;opacity:0;transform:translateY(26px) scale(.85);transform-origin:75% 100%;transition:opacity .5s,transform .7s cubic-bezier(.3,1.2,.4,1)}
+.smoke.show .note{opacity:1;transform:none;transition-delay:.4s}
+.msg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:10px;font-size:12px;line-height:1.4;color:var(--sub)}
+.msg strong{font-size:14px;color:var(--ink)}
+.msg .ql{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--q) 80%,#203040)}
+.qsw{width:80px;height:44px;border-radius:22px;padding:4px;display:flex;align-items:center;transition:background .35s}
+.qsw .knob{width:36px;height:36px;border-radius:50%;background:linear-gradient(160deg,#fff,#eef3fa);box-shadow:0 2px .5px rgba(30,60,100,.25),inset 0 -2px 4px rgba(0,0,0,.05);display:grid;place-items:center;color:#9aa8b6;transition:transform .4s cubic-bezier(.3,1.3,.4,1),color .3s}
+.qsw .knob svg{width:18px;height:18px}
+.msg.heat{--q:var(--heat)}.msg.cool{--q:var(--cool)}.msg.dry{--q:#14b86f}
+.qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 50%,transparent)}
+.msg.cool .qsw[aria-checked=true]{background-color:color-mix(in srgb,#2477f0 90%,transparent)}
+.msg.dry .qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 85%,transparent)}
+.qsw[aria-checked=true] .knob{transform:translateX(36px);color:var(--q)}
+@media (prefers-reduced-motion:reduce){.smoke.show .puff{opacity:.8}.puff:nth-child(2){transform:translateY(-18px)}.puff:nth-child(3){transform:translateY(-34px) scale(1.3)}}
+.house .big sup{font-size:17px;margin-top:6px}
+.house .hum{font-size:15px}
+.hum{display:flex;align-items:center;gap:6px;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:16px;font-weight:300;font-variant-numeric:tabular-nums;flex-wrap:wrap;justify-content:center}
+.hum svg{width:16px;height:16px;color:#5a9be0}
+.hum .pill{padding:2px 10px;font-size:12px}
+
+/* coloured light behind the glass */
+
+.notch{position:absolute;top:0;left:50%;translate:-50% 0;width:150px;height:28px;background:#0c0c0e;border-radius:0 0 18px 18px;z-index:5}
+.notch::after{content:"";position:absolute;right:30px;top:10px;width:7px;height:7px;border-radius:50%;background:#2b3340}
+
+/* ---------- glass material ---------- */
+/* ---------- glass material: thick glass with lit rim, specular highlight and refracted bottom glow ---------- */
+.glass{position:relative;isolation:isolate;
+  background:linear-gradient(180deg,rgba(255,255,255,.62) 0%,rgba(255,255,255,.30) 55%,rgba(255,255,255,.42) 100%);
+  -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+  border:0;
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,1),
+    inset 0 -1px 0 rgba(255,255,255,.55),
+    inset 0 10px 16px -12px rgba(255,255,255,.95),
+    inset 0 -14px 20px -16px rgba(255,255,255,1),
+    inset 0 0 0 .6px rgba(110,140,180,.22),
+    0 1px 0 rgba(30,50,80,.12),
+    0 2.5px .5px rgba(30,60,110,.16)}
+/* rim: light enters at the top-left edge and leaves at the bottom-right */
+.glass::before,.seg button::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1.3px;pointer-events:none;
+  background:linear-gradient(135deg,rgba(255,255,255,1) 0%,rgba(255,255,255,.25) 28%,rgba(255,255,255,0) 50%,rgba(255,255,255,.2) 72%,rgba(255,255,255,.9) 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+/* specular highlight along the top */
+.glass::after{content:"";position:absolute;z-index:-1;left:10%;right:10%;top:2px;height:42%;border-radius:999px;pointer-events:none;
+  background:radial-gradient(100% 100% at 50% 0%,rgba(255,255,255,.75),rgba(255,255,255,0) 70%);opacity:.7}
+/* switch tracks are recessed into the glass: shaded from the top inside, lit at the bottom lip, no drop shadow; only the knob stands out */
+.switch.glass,.qsw.glass,.mini-sw.glass{
+  background-image:linear-gradient(180deg,rgba(255,255,255,.45) 0%,rgba(255,255,255,.6) 60%,rgba(255,255,255,.75) 100%);
+  box-shadow:
+    inset 0 1px .5px rgba(30,60,110,.08),
+    inset 0 .5px 0 rgba(30,60,110,.07),
+    inset 0 -1px 0 rgba(255,255,255,.85),
+    0 1px 0 rgba(255,255,255,.9)}
+.switch.glass::before,.qsw.glass::before,.mini-sw.glass::before{
+  background:linear-gradient(135deg,rgba(60,90,130,.06) 0%,rgba(60,90,130,0) 45%,rgba(255,255,255,0) 55%,rgba(255,255,255,.95) 100%)}
+.switch.glass::after,.qsw.glass::after,.mini-sw.glass::after{display:none}
+/* when ON, keep the white wash light so the mode colour is not diluted */
+.screen.on .switch.glass,.qsw.glass[aria-checked=true],.mini-sw.glass[aria-checked=true]{background-image:linear-gradient(180deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,.22) 60%,rgba(255,255,255,.4) 100%)}
+
+
+/* ---------- header ---------- */
+.top{position:absolute;top:34px;left:20px;right:20px;display:flex;justify-content:space-between;align-items:center;z-index:4}
+.place{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:300;font-size:22px;line-height:1.2;letter-spacing:.01em}
+.gear{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.gear svg{width:22px;height:22px}
+
+/* ---------- views ---------- */
+.views{position:absolute;inset:0;overflow:hidden}
+.track{display:flex;width:200%;height:100%;transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.screen[data-tab=ac] .track{transform:translateX(-50%)}
+.view{width:50%;height:100%;padding:90px 20px 100px;overflow-y:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:12px}
+.view::-webkit-scrollbar{display:none}
+.label{font-size:13px;color:var(--sub);text-align:center;margin:0}
+
+.big{display:flex;justify-content:center;align-items:flex-start;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:300;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.big b{font-size:92px;font-weight:300}
+.big sup{font-size:26px;margin-top:10px;margin-left:2px;font-weight:300}
+.pills{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.pill{border-radius:99px;padding:6px 14px;font-size:13px;font-weight:700}
+.pill.ok{color:#2f9e6f}.pill.warn{color:#d0574f}.pill.cold{color:#3b78cf}
+
+.card{border-radius:24px;padding:14px 16px}
+.card h3{margin:0 0 4px;font-size:13px;font-weight:700;color:var(--sub)}
+.act{margin-top:10px;border-radius:99px;padding:9px 16px;font-size:14px;font-weight:700;min-height:40px}
+.act.heat{background-color:rgba(240,124,124,.32);color:#b8433f}
+.act.cool{background-color:rgba(79,143,230,.3);color:#2d64b5}
+
+.mini{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;text-align:start}
+.mini .dot{width:10px;height:10px;border-radius:50%;background:#aab7c4;flex:none;box-shadow:0 0 0 4px rgba(170,183,196,.25)}
+.screen.on .mini .dot{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.mini span{flex:1;font-size:14px}
+.mini svg{width:18px;height:18px;color:var(--sub)}
+
+/* ---------- AC view ---------- */
+.ac .big b{font-size:62px}
+.gauge{position:relative;width:260px;height:158px;margin:29px auto -6px;translate:0 -16px;touch-action:none}
+.gauge svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;cursor:pointer;border-radius:12px}
+.gauge svg:focus{outline:none}
+.gauge svg:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.gauge .trk{stroke:rgba(150,170,195,.22)}
+.gauge .fill{transition:stroke-dasharray .35s ease}
+.gauge .kn{transition:transform .35s ease;transform-origin:130px 140px}
+.gauge .kn circle{filter:drop-shadow(0 2px .3px rgba(30,60,100,.3))}
+.gauge .big{position:absolute;left:0;right:0;top:74px;pointer-events:none}
+.ac{gap:10px}
+.state{font-size:13px;text-align:center;color:var(--sub)}
+.screen.on .state{color:color-mix(in srgb,var(--accent) 80%,#203040);font-weight:700}
+.steps{display:flex;justify-content:space-between;align-items:center;width:260px;max-width:100%;margin:0 auto}
+/* lift the ± row and the mode selector only; the power switch keeps its place */
+.ac .steps{translate:0 -21px}
+.ac .seg{translate:0 -6px}
+.steps .state{margin:0;flex:1;align-self:center;line-height:1;display:flex;align-items:center;justify-content:center;height:48px}
+.round{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;transition:transform .15s}
+.round:active{transform:scale(.92)}
+.round svg{width:22px;height:22px}
+
+.seg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:6px;border-radius:22px}
+.seg button{position:relative;isolation:isolate;border-radius:16px;padding:9px 4px 7px;display:grid;justify-items:center;gap:2px;font-size:13px;font-weight:700;min-height:56px;transition:background .3s,transform .3s,box-shadow .3s,filter .3s,opacity .3s;border:1px solid transparent}
+/* aerial perspective: unselected modes recede — less saturated, hazier, slightly smaller */
+.seg button[aria-pressed=false]{filter:saturate(.3) brightness(1.04);opacity:.72;transform:scale(.95)}
+.seg svg{width:20px;height:20px}
+.seg [data-m=heat]{--m:240 124 124;color:#cf5a55}
+.seg [data-m=cool]{--m:79 143 230;color:#3a72c4}
+.seg [data-m=dry]{--m:63 196 141;color:#2b9b6b}
+.seg button{background:linear-gradient(180deg,rgb(var(--m)/.14),rgb(var(--m)/.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+/* selected: lit from the top-left and lifted off the tray */
+.seg button[aria-pressed=true]{z-index:1;transform:translateY(-4px) scale(1.05);filter:saturate(1.1);
+  background:radial-gradient(130% 90% at 28% 0%,rgba(255,255,255,.9) 0%,rgba(255,255,255,.25) 38%,rgba(255,255,255,0) 60%),linear-gradient(180deg,rgb(var(--m)/.42),rgb(var(--m)/.78));
+  box-shadow:inset 0 1.5px 0 rgba(255,255,255,1),inset 0 -4px 8px rgb(var(--m)/.45),inset 0 -1px 0 rgba(255,255,255,.6),0 1px 0 rgb(var(--m)/.4),0 3px .5px rgb(var(--m)/.35),0 0 0 .6px rgba(255,255,255,.8)}
+
+.power{display:grid;justify-items:center;gap:6px;margin-top:7px}
+.switch{width:88px;height:156px;border-radius:50px;padding:8px;display:flex;flex-direction:column;justify-content:flex-end;transition:background .35s}
+.switch .knob{width:70px;height:70px;border-radius:50%;background:linear-gradient(160deg,#fff,#eef3fa);box-shadow:0 2.5px .5px rgba(30,60,100,.25),inset 0 -3px 6px rgba(0,0,0,.05);display:grid;place-items:center;color:#9aa8b6;transition:transform .4s cubic-bezier(.3,1.3,.4,1),color .3s}
+.switch .knob svg{width:28px;height:28px}
+.screen.on .switch{background-color:color-mix(in srgb,var(--accent) 50%,transparent)}
+.screen.on[data-mode=cool] .switch{background-color:color-mix(in srgb,var(--accent) 75%,transparent)}
+.screen.on[data-mode=dry] .switch{background-color:color-mix(in srgb,#14b86f 85%,transparent)}
+.screen.on .switch .knob{transform:translateY(-70px);color:var(--accent)}
+.power small{font-size:12px;color:var(--sub);font-weight:700;letter-spacing:.02em}
+
+/* ---------- tab bar ---------- */
+.tabbar{position:absolute;left:16px;right:16px;bottom:18px;height:66px;border-radius:26px;display:grid;grid-template-columns:1fr 1fr;padding:6px;z-index:4}
+.tabbar button{border-radius:20px;display:grid;place-items:center;gap:0;color:var(--sub);position:relative;transition:color .25s}
+.tabbar svg{width:28px;height:28px}
+.tabbar button::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;border-radius:50%;background:currentColor;opacity:0;transition:opacity .25s}
+.tabbar button[aria-selected=true]{color:var(--blue)}
+.tabbar button[aria-selected=true]::after{opacity:1}
+.pane.glass{position:absolute;top:6px;bottom:6px;left:6px;width:calc(50% - 6px);border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.85),rgba(255,255,255,.45));transition:transform .45s cubic-bezier(.3,.8,.3,1)}
+.screen[data-tab=ac] .pane{transform:translateX(100%)}
+
+/* ---------- settings sheet ---------- */
+.scrim{position:absolute;inset:0;z-index:6;background:rgba(30,50,70,.12);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);opacity:0;pointer-events:none;transition:opacity .3s}
+.sheet{position:absolute;left:10px;right:10px;bottom:10px;z-index:7;border-radius:32px;padding:18px 18px 20px;transform:translateY(110%);transition:transform .4s cubic-bezier(.3,.8,.3,1);background-color:light-dark(rgba(255,255,255,.62),rgba(20,34,46,.62))}
+.screen.set .scrim{opacity:1;pointer-events:auto}
+.screen.set .sheet{transform:none}
+.sheet header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sheet h2{margin:0;font-size:18px}
+.close{width:40px;height:40px;border-radius:50%;display:grid;place-items:center}
+.close svg{width:18px;height:18px}
+.opt{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid light-dark(rgba(80,110,140,.14),rgba(255,255,255,.08));font-size:14px}
+.opt small{display:block;color:var(--sub);font-size:12px}
+.stepper{display:flex;align-items:center;gap:6px;font-family:"Zen Kaku Gothic New",sans-serif;font-size:18px;font-weight:400;font-variant-numeric:tabular-nums}
+.stepper button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center}
+.stepper svg{width:16px;height:16px}
+.mini-sw{width:52px;height:32px;border-radius:99px;padding:3px;transition:background .25s}
+.mini-sw i{display:block;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 1.5px .3px rgba(0,0,0,.2);transition:transform .25s}
+.mini-sw[aria-checked=true]{background-color:color-mix(in srgb,#2477f0 90%,transparent)}
+.mini-sw[aria-checked=true] i{transform:translateX(20px)}
+
+/* ---------- demo panel ---------- */
+.demo{margin:48px auto 0;max-width:760px;border-radius:28px;padding:20px 22px;background:var(--g-bg2);border:1px solid var(--g-line);box-shadow:0 2px .3px var(--g-shadow)}
+.demo h2{margin:0 0 4px;font-size:18px}
+.demo p{margin:0 0 14px;font-size:14px;color:var(--sub)}
+.demo label{display:grid;grid-template-columns:5em minmax(0,1fr) 4.5em;align-items:center;gap:12px;font-size:14px;min-height:44px}
+.demo output{font-weight:700;text-align:end;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--blue);height:28px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.notes div{font-size:14px;padding:12px 14px;border-radius:18px;background:var(--g-bg);border:1px solid var(--g-line)}
+.notes b{display:block;font-size:14px}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <section class="intro">
+    <div>
+      <h1>エアコン操作アプリ<br>ガラス素材UI</h1>
+      <p>単色だったフッター・設定ボタン・操作パーツを半透明のすりガラスに変えました。背景は線形グラデーションで、エアコン画面は選んだモードに合わせて暖色・寒色・緑に変わります。室内画面は家の形の中に温度と湿度を表示します。設定温度は半円ゲージで表し、高くするほどゲージが溜まります。運転をオンにすると、画面の右上と左下にモードの色の透明な光の波がゆっくり流れます。室温が通知温度を超えると、家の煙突から煙が出て、その上に角の丸い通知が現れます。</p>
+    </div>
+    <div class="legend">
+      <span>温度ゲージ</span><span>運転中の光の波</span><span>煙突の煙の通知</span><span>フッター</span><span>設定ボタン</span><span>温度の±ボタン</span><span>モード切替</span><span>電源トグル</span><span>設定シート</span>
+    </div>
+  </section>
+
+  <section class="stage" id="stage"></section>
+
+  <section class="demo">
+    <h2>デモ操作</h2>
+    <p>室温を15℃未満または32℃超にすると、室内画面に通知カードが出ます。湿度が70%以上になると除湿の通知が出ます。通知はエアコンをつけても消えません。数値はサンプルです。</p>
+    <label>室温 <input type="range" id="dt" min="8" max="38" step="0.5"><output id="dto"></output></label>
+    <label>湿度 <input type="range" id="dh" min="20" max="90" step="1"><output id="dho"></output></label>
+    <div class="notes">
+      <div><b>起動時は室内画面</b>つける前に「つけるか否か」を判断できるよう、室温を最初に表示します。</div>
+      <div><b>左が室内、右がエアコン</b>時間の流れ（左→右）に合わせてフッターと画面遷移を並べています。</div>
+      <div><b>しきい値は設定から</b>右上のガラスの歯車ボタンから通知温度を変更できます。</div>
+    </div>
+  </section>
+</div>
+
+<script>
+{
+const I = {
+  home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 9.8V20h13V9.8"/><path d="M10 20v-5h4v5"/><path d="M16 5.5V8"/></svg>',
+  ac:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4.5" width="19" height="8.5" rx="2.2"/><path d="M6 10.2h12"/><path d="M8 16c-.6.9.6 1.6 0 2.6M12 16c-.6.9.6 1.6 0 2.6M16 16c-.6.9.6 1.6 0 2.6"/></svg>',
+  gear:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  minus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></svg>',
+  heat:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c.5 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2.2 1-3.6 2.2-4.6.1 1.6.9 2.6 1.8 2.6-.4-3 0-5.6 1-8Z"/></svg>',
+  cool:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v18M4.2 7.5l15.6 9M4.2 16.5l15.6-9M9.5 4.5 12 6l2.5-1.5M9.5 19.5 12 18l2.5 1.5"/></svg>',
+  dry:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3.5s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/><path d="M9.5 15a2.5 2.5 0 0 0 2.5 2.5" stroke-linecap="round"/></svg>',
+  power:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v8"/><path d="M6.4 6.6a8 8 0 1 0 11.2 0"/></svg>',
+  thermo:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7" stroke-linecap="round"/></svg>',
+  leaf:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14Z"/><path d="M5 19 13 11"/></svg>',
+  chev:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>',
+  drop:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11Z"/></svg>',
+  x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>'
+};
+const sine = (A, L, w, ph, y0) => { let d = ''; for (let x = 0; x <= w; x += 4) d += (x ? 'L' : 'M') + x + ' ' + (y0 + A * Math.sin(2 * Math.PI * x / L + ph)).toFixed(2); return d; };
+const WAVES = [[14,170,13,0,1,-8],[11,170,13,.5,.6,2],[8,170,13,1,.35,11]];
+const LIGHT = (i) => ['tr','bl'].map(c => `<svg class="light ${c}" viewBox="0 -45 280 90" aria-hidden="true">
+  <defs><filter id="lb${i}${c}" x="-10%" y="-80%" width="120%" height="260%"><feGaussianBlur stdDeviation="3.5"/></filter></defs>
+  ${WAVES.map(([A,L,dur,ph,op,y0]) => { const d = sine(A, L, 280 + L, ph, y0); return `<g class="sw" style="--l:-${L}px;animation-duration:${dur}s;opacity:${op}"><path class="halo" d="${d}" filter="url(#lb${i}${c})"/><path class="core" d="${d}"/></g>`; }).join('')}
+</svg>`).join('');
+const MODES = [['heat','暖房'],['cool','冷房'],['dry','除湿']];
+const NAME = Object.fromEntries(MODES);
+
+let S = {t:24.5,h:48,on:false,set:23,mode:'cool',low:15,high:32,notify:true,tabs:['home','ac']};
+
+const phone = (i) => `
+<div class="col">
+  <div class="phone">
+    <div class="screen" data-i="${i}">
+      <div class="notch"></div>
+      <div class="views"><div class="track">
+        <div class="bgs"><div class="bg home"></div><div class="bg ac"><i class="heat"></i><i class="cool"></i><i class="dry"></i>${LIGHT(i)}</div></div>
+        <section class="view home" aria-label="室内">
+          <div class="hero">
+          <div class="smoke">
+            <span class="puff"></span><span class="puff"></span><span class="puff"></span>
+            <div class="note card glass" role="status"><div class="msg"></div></div>
+          </div>
+          <div class="house">
+            <svg viewBox="0 0 300 250" aria-hidden="true">
+              <defs><linearGradient id="hf${i}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
+              <path d="M58 88L150 10L242 88V236H58Z" fill="url(#hf${i})" stroke="rgba(255,255,255,.9)" stroke-width="2"/>
+              <path class="line" d="M22 118L150 10L278 118M58 90V236H242V90M204 34H236V70"/>
+            </svg>
+            <div class="in">
+              <span class="label">室内温度</span>
+              <div class="big"><b data-k="t"></b><sup>℃</sup></div>
+              <div class="hum">${I.drop}湿度 <span data-k="h"></span>%</div>
+            </div>
+          </div>
+          </div>
+          <button class="card glass mini" data-go="ac"><i class="dot"></i><span data-k="mini"></span>${I.chev}</button>
+        </section>
+        <section class="view ac" aria-label="エアコン設定">
+          <div class="gauge">
+            <svg viewBox="0 0 260 158" role="slider" tabindex="0" aria-label="設定温度" aria-valuemin="16" aria-valuemax="30">
+              <defs><linearGradient id="gg${i}" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="240" y2="0">
+                <stop offset="0" stop-color="#7fb4ff"/><stop offset=".45" stop-color="#8fe3e0"/><stop offset=".75" stop-color="#ffc59a"/><stop offset="1" stop-color="#f27a7a"/>
+              </linearGradient></defs>
+              <path class="trk" d="M20 140A110 110 0 0 1 240 140" fill="none" stroke-width="14" stroke-linecap="round"/>
+              <path class="fill" d="M20 140A110 110 0 0 1 240 140" fill="none" stroke="url(#gg${i})" stroke-width="14" stroke-linecap="round" pathLength="100" stroke-dasharray="0 100"/>
+              <g class="kn"><circle cx="20" cy="140" r="12" fill="#fff"/></g>
+            </svg>
+            <div class="big"><b data-k="set"></b><sup>℃</sup></div>
+          </div>
+          <div class="steps">
+            <button class="round glass" data-step="-0.5" aria-label="設定温度を下げる">${I.minus}</button>
+            <p class="state" data-k="state"></p>
+            <button class="round glass" data-step="0.5" aria-label="設定温度を上げる">${I.plus}</button>
+          </div>
+          <div class="seg glass" role="group" aria-label="運転モード">
+            ${MODES.map(([m,n]) => `<button data-m="${m}" aria-pressed="false">${I[m]}${n}</button>`).join('')}
+          </div>
+          <div class="power">
+            <button class="switch glass" role="switch" aria-checked="false" aria-label="エアコンの電源"><span class="knob">${I.power}</span></button>
+            <small data-k="pw"></small>
+          </div>
+        </section>
+      </div></div>
+
+      <header class="top">
+        <div class="place"></div>
+        <button class="gear glass" aria-label="設定">${I.gear}</button>
+      </header>
+
+      <nav class="tabbar glass" role="tablist">
+        <span class="pane glass"></span>
+        <button role="tab" data-tab="home" aria-label="室内">${I.home}</button>
+        <button role="tab" data-tab="ac" aria-label="エアコン">${I.ac}</button>
+      </nav>
+
+      <div class="scrim" data-close></div>
+      <div class="sheet glass" role="dialog" aria-label="設定">
+        <header><h2>設定</h2><button class="close glass" data-close aria-label="閉じる">${I.x}</button></header>
+        <div class="opt"><div>温度の通知<small>しきい値を超えたらお知らせ</small></div><button class="mini-sw glass" role="switch" data-k="notify" aria-label="温度の通知"><i></i></button></div>
+        <div class="opt"><div>低温の通知<small>これより下で通知</small></div><div class="stepper"><button class="glass" data-th="low" data-d="-1" aria-label="下げる">${I.minus}</button><span data-k="low"></span><button class="glass" data-th="low" data-d="1" aria-label="上げる">${I.plus}</button></div></div>
+        <div class="opt"><div>高温の通知<small>これより上で通知</small></div><div class="stepper"><button class="glass" data-th="high" data-d="-1" aria-label="下げる">${I.minus}</button><span data-k="high"></span><button class="glass" data-th="high" data-d="1" aria-label="上げる">${I.plus}</button></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="cap">${i ? 'エアコン設定（右タブ）' : '室内の温度表示（起動時・左タブ）'}</div>
+</div>`;
+
+const stage = document.getElementById('stage');
+stage.innerHTML = [0,1].map(phone).join('');
+const screens = [...stage.querySelectorAll('.screen')];
+const f1 = (n) => Number(n).toFixed(1);
+const pad = (n) => String(n).padStart(2,'0');
+
+function alertHTML() {
+  const t = S.t;
+  const rec = t < S.low ? 'heat' : t > S.high ? 'cool' : null;
+  const m = rec || (S.h >= HUM_HIGH ? 'dry' : null);
+  if (!S.notify || !m) return null;
+  const title = m === 'heat' ? '室温が低めです' : m === 'cool' ? '室温が高めです' : '湿度が高めです';
+  const on = S.on && S.mode === m;
+  return {m, html: `<strong>${title}</strong><span class="ql">${NAME[m]}</span><button class="qsw glass" role="switch" aria-checked="${on}" data-quick="${m}" aria-label="${NAME[m]}"><span class="knob">${I.power}</span></button>`};
+}
+const HUM_HIGH = 70;
+
+
+function update() {
+  const v = {
+    t: f1(S.t), h: S.h, set: f1(S.set), low: S.low + '℃', high: S.high + '℃',
+    mini: `エアコン ${S.on ? '運転中' : '停止中'} · ${NAME[S.mode]} ${f1(S.set)}℃`,
+    state: S.on ? `${NAME[S.mode]}で運転中` : '停止中',
+    pw: S.on ? 'ON' : 'OFF'
+  };
+  const alert = alertHTML();
+  screens.forEach((sc, i) => {
+    sc.dataset.tab = S.tabs[i];
+    sc.dataset.mode = S.mode;
+    sc.classList.toggle('on', S.on);
+    for (const [k,val] of Object.entries(v)) sc.querySelectorAll(`[data-k="${k}"]`).forEach(e => e.textContent = val);
+    const sm = sc.querySelector('.smoke'), msg = sc.querySelector('.msg');
+    if (alert && msg.dataset.v !== alert.html) { msg.innerHTML = alert.html; msg.dataset.v = alert.html; msg.className = 'msg ' + alert.m; }
+    if (!alert) msg.dataset.v = '';
+    sm.classList.toggle('show', !!alert);
+    sc.querySelector('.place').textContent = S.tabs[i] === 'home' ? 'Home' : 'Air Conditioner';
+    sc.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.m === S.mode));
+    sc.querySelector('.switch').setAttribute('aria-checked', S.on);
+    const g = (S.set - TMIN) / (TMAX - TMIN) * 100, gs = sc.querySelector('.gauge svg');
+    sc.querySelector('.gauge .fill').setAttribute('stroke-dasharray', `${g.toFixed(2)} 100`);
+    sc.querySelector('.gauge .kn').style.transform = `rotate(${(g * 1.8).toFixed(2)}deg)`;
+    gs.setAttribute('aria-valuenow', S.set); gs.setAttribute('aria-valuetext', f1(S.set) + '℃');
+    sc.querySelector('[data-k="notify"]').setAttribute('aria-checked', S.notify);
+    sc.querySelectorAll('.tabbar button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === S.tabs[i]));
+    sc.querySelectorAll('.view').forEach(el => el.inert = !el.classList.contains(S.tabs[i]));
+  });
+  dt.value = S.t; dh.value = S.h;
+  dto.textContent = f1(S.t) + '℃'; dho.textContent = S.h + '%';
+}
+
+const dt = document.getElementById('dt'), dh = document.getElementById('dh');
+const dto = document.getElementById('dto'), dho = document.getElementById('dho');
+const clamp = (n,a,b) => Math.min(b, Math.max(a, n));
+const TMIN = 16, TMAX = 30;
+
+// drag or arrow keys on the gauge
+const fromPoint = (svg, e) => {
+  const r = svg.getBoundingClientRect();
+  const x = (e.clientX - r.left) * 260 / r.width - 130, y = 140 - (e.clientY - r.top) * 158 / r.height;
+  const p = 1 - Math.atan2(Math.max(y, 0), x) / Math.PI;
+  S.set = clamp(Math.round((TMIN + p * (TMAX - TMIN)) * 2) / 2, TMIN, TMAX); update();
+};
+let dragging = null;
+stage.addEventListener('pointerdown', (e) => {
+  const svg = e.target.closest('.gauge svg'); if (!svg) return;
+  dragging = svg; svg.setPointerCapture(e.pointerId); fromPoint(svg, e);
+});
+// keep the gauge from taking focus (and showing a frame) when dragged with a pointer
+stage.addEventListener('mousedown', (e) => { if (e.target.closest('.gauge svg')) e.preventDefault(); });
+stage.addEventListener('pointermove', (e) => { if (dragging) fromPoint(dragging, e); });
+addEventListener('pointerup', () => { dragging = null; });
+stage.addEventListener('keydown', (e) => {
+  if (!e.target.closest('.gauge svg')) return;
+  const d = {ArrowUp:.5,ArrowRight:.5,ArrowDown:-.5,ArrowLeft:-.5}[e.key]; if (!d) return;
+  e.preventDefault(); S.set = clamp(S.set + d, TMIN, TMAX); update();
+});
+
+stage.addEventListener('click', (e) => {
+  const sc = e.target.closest('.screen'); if (!sc) return;
+  const i = +sc.dataset.i, b = e.target.closest('button,[data-close]'); if (!b) return;
+  if (b.dataset.tab) S.tabs[i] = b.dataset.tab;
+  else if (b.dataset.go) S.tabs[i] = b.dataset.go;
+  else if (b.dataset.step) S.set = clamp(S.set + +b.dataset.step, TMIN, TMAX);
+  else if (b.dataset.m) S.mode = b.dataset.m;
+  else if (b.classList.contains('switch')) S.on = !S.on;
+  else if (b.dataset.quick) {
+    const m = b.dataset.quick, turnOn = b.getAttribute('aria-checked') !== 'true';
+    b.setAttribute('aria-checked', turnOn);
+    setTimeout(() => {
+      if (turnOn) { S.mode = m; S.on = true; S.set = m === 'heat' ? 22 : 26; } else S.on = false;
+      update();
+    }, 650);
+    return;
+  }
+  else if (b.classList.contains('gear')) { sc.classList.add('set'); return; }
+  else if ('close' in b.dataset) { sc.classList.remove('set'); return; }
+  else if (b.dataset.k === 'notify') S.notify = !S.notify;
+  else if (b.dataset.th) {
+    const k = b.dataset.th, d = +b.dataset.d;
+    S[k] = k === 'low' ? clamp(S.low + d, 5, S.high - 1) : clamp(S.high + d, S.low + 1, 40);
+  } else return;
+  update();
+});
+addEventListener('keydown', (e) => { if (e.key === 'Escape') screens.forEach(s => s.classList.remove('set')); });
+dt.addEventListener('input', () => { S.t = +dt.value; update(); });
+dh.addEventListener('input', () => { S.h = +dh.value; update(); });
+
+const start = (d) => { if (d && d.tabs) S = {...S, ...d}; update(); setInterval(update, 30000); };
+window.claude?.hot?.snapshot?.(() => S);
+window.claude?.hot?.ready ? window.claude.hot.ready(start) : start(window.claude?.hot?.data ?? {});
+}
+</script>
+</body>
+</html>
