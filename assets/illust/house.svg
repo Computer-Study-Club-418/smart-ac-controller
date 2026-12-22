@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 250" width="300" height="250">
+  <defs>
+    <linearGradient id="hf" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#fff" stop-opacity=".4"/>
+    </linearGradient>
+  </defs>
+  <!-- 壁と屋根の塗り（半透明の白） -->
+  <path d="M58 88L150 10L242 88V236H58Z" fill="url(#hf)" stroke="rgba(255,255,255,.9)" stroke-width="2"/>
+  <!-- 輪郭線：屋根・壁・煙突 -->
+  <path d="M22 118L150 10L278 118M58 90V236H242V90M204 34H236V70" fill="none" stroke="#82a8d4" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
