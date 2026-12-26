@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>エアコン操作アプリ ガラスUI</title>
-<meta name="claude:search" content="エアコンの遠隔操作と室内の温度・湿度表示を行うスマートフォンアプリのUIモックアップ。スマホのフレームの中に室内画面とエアコン設定画面が並び、フッター、設定ボタン、モード切替、電源トグルが半透明のすりガラス素材で描かれ、設定温度は半円のグラデーションゲージで表示される。エアコン画面の背景はモードごとの淡い色の線形グラデーションになり、運転中は右上と左下に光のような正弦波が流れる。室温の通知は家の煙突から出る煙と角丸の通知カードで表示する。室内画面は家のイラストの中に温度と湿度を表示する。設定温度の変更、暖房・冷房・除湿の切替、電源のオンオフ、室温デモの調整ができる。グラスモーフィズムのIoTスマートホームアプリ。">
+<meta name="claude:search" content="エアコンの遠隔操作と室内の温度・湿度表示を行うスマートフォンアプリのUIモックアップ。スマホのフレームの中に室内画面とエアコン設定画面が並び、フッター、設定ボタン、モード切替、電源トグルが半透明のすりガラス素材で描かれ、設定温度は半円のグラデーションゲージで表示される。エアコン画面の背景はモードごとの淡い色の線形グラデーションになり、運転中は右上と左下に光のような正弦波が流れる。室温の通知は湿度の下に表示する。室内画面は部屋の背景の上に温度と湿度を表示する。設定温度の変更、暖房・冷房・除湿の切替、電源のオンオフ、室温デモの調整ができる。グラスモーフィズムのIoTスマートホームアプリ。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Zen+Kaku+Gothic+New:wght@300;400;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -57,13 +57,17 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0;font-weight:800}
 .track{position:relative}
 .bgs{position:absolute;inset:0;pointer-events:none}
 .bg{position:absolute;top:0;bottom:0;width:50%}
-.bg.home{left:0;background:linear-gradient(to top,#e3eef7 0%,#eef4fa 50%,#f9fbfd 100%)}
+.bg.home{left:0;overflow:hidden;isolation:isolate;background:#fff}
+/* room picture, blurred; it overhangs the screen so the soft edge stays hidden. */
+.bg.home::before{content:"";position:absolute;left:-105px;top:-52px;width:450px;height:800px;background:url(background_3dcg.jpeg) 0 0/450px 800px no-repeat;filter:contrast(.8) brightness(1.15) blur(1.4px);opacity:.8}
+/* colour filter over the photo: the AC screen's background of the selected mode, multiplied so white walls take exactly that colour */
+.bg.home>i{mix-blend-mode:multiply}
 .bg.ac{left:50%;overflow:hidden}
-.bg.ac>i{position:absolute;inset:0;opacity:0;transition:opacity .6s}
-.bg.ac .heat{background:linear-gradient(to top,#f3e2da 0%,#f8eee9 50%,#fbf8f6 100%)}
-.bg.ac .cool{background:linear-gradient(to top,#dde6f1 0%,#ebf0f7 50%,#f8fafc 100%)}
-.bg.ac .dry{background:linear-gradient(to top,#dcebe4 0%,#eaf3ee 50%,#f7faf8 100%)}
-.screen[data-mode=heat] .bg.ac .heat,.screen[data-mode=cool] .bg.ac .cool,.screen[data-mode=dry] .bg.ac .dry{opacity:1}
+.bg>i{position:absolute;inset:0;opacity:0;transition:opacity .6s}
+.bg .heat{background:linear-gradient(to top,#f3e2da 0%,#f8eee9 50%,#fbf8f6 100%)}
+.bg .cool{background:linear-gradient(to top,#dde6f1 0%,#ebf0f7 50%,#f8fafc 100%)}
+.bg .dry{background:linear-gradient(to top,#dcebe4 0%,#eaf3ee 50%,#f7faf8 100%)}
+.screen[data-mode=heat] .bg .heat,.screen[data-mode=cool] .bg .cool,.screen[data-mode=dry] .bg .dry{opacity:1}
 .view{position:relative}
 
 /* translucent light waves (sine) at the top-right and bottom-left while running */
@@ -75,41 +79,67 @@ h1{font-size:clamp(30px,4.4vw,46px);line-height:1.1;margin:0;font-weight:800}
 .light path{fill:none;stroke-linecap:round;transition:stroke 1s}
 .light .halo{stroke:var(--wave);stroke-width:10;opacity:.28}
 .light .core{stroke:color-mix(in srgb,var(--wave) 40%,#fff);stroke-width:1.6;opacity:.95}
+/* stronger on the home screen, where the photo competes with them */
+.bg.home .light .halo{stroke-width:13;opacity:.48}
+.bg.home .light .core{stroke:color-mix(in srgb,var(--wave) 60%,#fff);stroke-width:2.2;opacity:1}
 .sw{animation:drift linear infinite;animation-play-state:paused}
 .screen.on .sw{animation-play-state:running}
+/* twice as fast on the home screen (13s on the AC screen) */
+.bg.home .sw{animation-duration:6.5s!important}
 @keyframes drift{to{transform:translateX(var(--l))}}
 @media (prefers-reduced-motion:reduce){.sw{animation:none}}
 
-/* house on the home view */
-.house{position:relative;width:296px;max-width:none;margin:0 -10px;aspect-ratio:300/250}
-.house>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px .3px rgba(60,110,170,.25))}
-.house .line{fill:none;stroke:#82a8d4;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.house .in{position:absolute;left:22%;right:22%;top:29%;bottom:15%;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center}
-.house .label{font-size:13px;font-weight:700}
-.house .big b{font-size:56px}
+/* whitened glass for the banner and tabs */
+.mini.glass,.tabbar.glass{background-color:rgba(255,255,255,.5)}
+/* the mode selector's (.seg) pale blue, see-through */
+.note.glass{background:linear-gradient(180deg,rgba(255,255,255,.1) 0%,rgba(255,255,255,0) 45%,rgba(255,255,255,.06) 100%);-webkit-backdrop-filter:brightness(1.05) saturate(1.25);backdrop-filter:brightness(1.05) saturate(1.25);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),inset 0 0 0 .6px rgba(110,140,180,.24),0 1px 0 rgba(30,50,80,.08),0 2px .5px rgba(30,60,110,.08)}
+/* fainter white rim than the other glass */
+.note.glass::before{opacity:.35}
+.note.glass::after{opacity:.08}
+/* home view: temperature on the wall, notification below the humidity */
 .hero{position:relative;width:276px;max-width:100%;margin:48px auto 4px;padding-top:96px}
-.smoke{position:absolute;inset:0;pointer-events:none}
-.smoke.show .note{pointer-events:auto}
-.puff{position:absolute;left:207px;top:120px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:rgba(255,255,255,.9);box-shadow:0 1.5px .3px rgba(60,100,150,.18);opacity:0}
-.smoke.show .puff{animation:puff 3s ease-out infinite}
-.puff:nth-child(2){animation-delay:-1s!important}.puff:nth-child(3){animation-delay:-2s!important}
-@keyframes puff{0%{transform:translateY(0) scale(.3);opacity:0}25%{opacity:.95}100%{transform:translate(-4px,-40px) scale(1.4);opacity:0}}
-.note{position:absolute;left:0;right:0;top:0;border-radius:24px;padding:12px 12px 12px 16px;opacity:0;transform:translateY(26px) scale(.85);transform-origin:75% 100%;transition:opacity .5s,transform .7s cubic-bezier(.3,1.2,.4,1)}
-.smoke.show .note{opacity:1;transform:none;transition-delay:.4s}
+.wall{position:relative;width:296px;max-width:none;margin:0 -10px;aspect-ratio:300/250;translate:0 -105.5px}
+.wall .in{position:absolute;left:22%;right:22%;top:29%;bottom:15%;display:grid;align-content:center;justify-items:center;gap:6px;text-align:center}
+/* darkest ink on the home screen: title, readout and notification text */
+.screen[data-tab=home] .place,.wall .label,.wall .big,.wall .hum,.note .msg strong{color:#081422}
+.wall .label{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:20px;line-height:20px;font-weight:300;position:relative;top:5px}
+/* same size as the set temperature on the AC screen */
+.wall .big b{font-size:76px}
+/* the digits are centred on the screen; the unit hangs outside, and left:-8px balances its weight */
+.wall .big{position:relative;left:-8px}
+.wall .big b{margin-right:-.04em}
+.wall .big sup{position:absolute;left:100%;top:0;margin-left:4px}
+/* "running" below the humidity, same colour as the status text on the AC screen; only while the AC is on */
+.run{position:absolute;left:0;right:0;top:208px;display:flex;align-items:center;justify-content:center;gap:6px;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:14px;line-height:20px;font-weight:700;color:color-mix(in srgb,var(--accent) 80%,#203040);opacity:0;visibility:hidden;transition:opacity .6s,visibility .6s,color .6s}
+.run::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.screen.on .run{opacity:1;visibility:visible}
+.view.home{padding-bottom:101px}
+.view.home .mini{margin-top:auto;flex:none}
+.dog{position:absolute;left:68px;top:268px;width:140px;height:140px}
+.dog img{display:block;width:100%;height:100%}
+/* shadow on the rug: umbra only, one flat tone with a hard edge */
+.dog::before{content:"";position:absolute;left:31px;top:116px;width:96px;height:15px;border-radius:50%;background:#a3b8a2}
+.dog img{position:relative;filter:url(#dogtone)}
+.talk{position:absolute;inset:0;pointer-events:none}
+.talk.show .note{pointer-events:auto}
+/* slides down from just under the humidity */
+.note{position:absolute;left:0;right:0;top:240px;border-radius:24px;padding:12px 12px 12px 16px;transform-origin:50% 0;opacity:0;transform:translateY(-14px) scale(.96);transition:opacity .4s,transform .6s cubic-bezier(.25,1,.4,1)}
+.talk.show .note{opacity:1;transform:none;transition-delay:.2s}
 .msg{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;column-gap:10px;font-size:12px;line-height:1.4;color:var(--sub)}
-.msg strong{font-size:14px;color:var(--ink)}
-.msg .ql{font-size:14px;font-weight:700;color:color-mix(in srgb,var(--q) 80%,#203040)}
+.msg strong{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-weight:700;font-size:14px;color:var(--ink)}
+.msg .ql{font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:14px;font-weight:700;color:var(--ql)}
 .qsw{width:80px;height:44px;border-radius:22px;padding:4px;display:flex;align-items:center;transition:background .35s}
 .qsw .knob{width:36px;height:36px;border-radius:50%;background:linear-gradient(160deg,#fff,#eef3fa);box-shadow:0 2px .5px rgba(30,60,100,.25),inset 0 -2px 4px rgba(0,0,0,.05);display:grid;place-items:center;color:#9aa8b6;transition:transform .4s cubic-bezier(.3,1.3,.4,1),color .3s}
 .qsw .knob svg{width:18px;height:18px}
-.msg.heat{--q:var(--heat)}.msg.cool{--q:var(--cool)}.msg.dry{--q:#14b86f}
-.qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 50%,transparent)}
-.msg.cool .qsw[aria-checked=true]{background-color:color-mix(in srgb,#2477f0 90%,transparent)}
+/* --q: switch, --ql: label, a little more vivid so the notification stands out */
+.msg.heat{--q:var(--heat);--ql:#e94036}.msg.cool{--q:var(--cool);--ql:#2874e2}.msg.dry{--q:#14b86f;--ql:#0ba061}
+.msg.heat .qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 80%,transparent)}
+.msg.cool .qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 75%,transparent)}
 .msg.dry .qsw[aria-checked=true]{background-color:color-mix(in srgb,var(--q) 85%,transparent)}
 .qsw[aria-checked=true] .knob{transform:translateX(36px);color:var(--q)}
-@media (prefers-reduced-motion:reduce){.smoke.show .puff{opacity:.8}.puff:nth-child(2){transform:translateY(-18px)}.puff:nth-child(3){transform:translateY(-34px) scale(1.3)}}
-.house .big sup{font-size:17px;margin-top:6px}
-.house .hum{font-size:15px}
+.wall .hum{position:relative;left:-3px;font-size:27px;flex-wrap:nowrap;white-space:nowrap}
+.wall .hum svg{width:25px;height:25px;position:relative;top:3px}
 .hum{display:flex;align-items:center;gap:6px;font-family:"Zen Kaku Gothic New","Hiragino Sans",sans-serif;font-size:16px;font-weight:300;font-variant-numeric:tabular-nums;flex-wrap:wrap;justify-content:center}
 .hum svg{width:16px;height:16px;color:#5a9be0}
 .hum .pill{padding:2px 10px;font-size:12px}
@@ -279,14 +309,29 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 </style>
 </head>
 <body>
+<!-- composites the dog like an animation cel: only the outer contour is blurred into the room, the drawing inside stays sharp, shade is one hard-edged tone -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="dogtone" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+    <feComponentTransfer in="SourceGraphic" result="tone">
+      <feFuncR type="linear" slope=".80" intercept=".185"/><feFuncG type="linear" slope=".76" intercept=".23"/><feFuncB type="linear" slope=".71" intercept=".265"/>
+    </feComponentTransfer>
+    <feOffset in="SourceAlpha" dx="-6" dy="-3" result="lit"/>
+    <feFlood flood-color="#8fa9c4" flood-opacity=".38"/><feComposite in2="lit" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="shade"/>
+    <feBlend in="shade" in2="tone" mode="multiply" result="cel"/>
+    <feGaussianBlur in="cel" stdDeviation="1.01" result="soft"/>
+    <feMorphology in="SourceAlpha" operator="erode" radius="2"/><feGaussianBlur stdDeviation=".7" result="inside"/>
+    <feComposite in="cel" in2="inside" operator="in" result="core"/>
+    <feMerge><feMergeNode in="soft"/><feMergeNode in="core"/></feMerge>
+  </filter>
+</svg>
 <div class="page">
   <section class="intro">
     <div>
       <h1>エアコン操作アプリ<br>ガラス素材UI</h1>
-      <p>単色だったフッター・設定ボタン・操作パーツを半透明のすりガラスに変えました。背景は線形グラデーションで、エアコン画面は選んだモードに合わせて暖色・寒色・緑に変わります。室内画面は家の形の中に温度と湿度を表示します。設定温度は半円ゲージで表し、高くするほどゲージが溜まります。運転をオンにすると、画面の右上と左下にモードの色の透明な光の波がゆっくり流れます。室温が通知温度を超えると、家の煙突から煙が出て、その上に角の丸い通知が現れます。</p>
+      <p>単色だったフッター・設定ボタン・操作パーツを半透明のすりガラスに変えました。背景は線形グラデーションで、エアコン画面は選んだモードに合わせて暖色・寒色・緑に変わります。室内画面は部屋の背景の上に温度と湿度を表示します。設定温度は半円ゲージで表し、高くするほどゲージが溜まります。運転をオンにすると、画面の右上と左下にモードの色の透明な光の波がゆっくり流れます。波は室内画面とエアコン画面の両方に出ます。室温が通知温度を超えると、湿度の下に通知が出てお知らせします。</p>
     </div>
     <div class="legend">
-      <span>温度ゲージ</span><span>運転中の光の波</span><span>煙突の煙の通知</span><span>フッター</span><span>設定ボタン</span><span>温度の±ボタン</span><span>モード切替</span><span>電源トグル</span><span>設定シート</span>
+      <span>温度ゲージ</span><span>運転中の光の波</span><span>室温の通知</span><span>フッター</span><span>設定ボタン</span><span>温度の±ボタン</span><span>モード切替</span><span>電源トグル</span><span>設定シート</span>
     </div>
   </section>
 
@@ -294,7 +339,7 @@ input[type=range]{width:100%;accent-color:var(--blue);height:28px}
 
   <section class="demo">
     <h2>デモ操作</h2>
-    <p>室温を15℃未満または32℃超にすると、室内画面に通知カードが出ます。湿度が70%以上になると除湿の通知が出ます。通知はエアコンをつけても消えません。数値はサンプルです。</p>
+    <p>室温を15℃未満または32℃超にすると、室内画面の湿度の下に通知が出ます。湿度が70%以上になると除湿の通知が出ます。通知はエアコンをつけても消えません。数値はサンプルです。</p>
     <label>室温 <input type="range" id="dt" min="8" max="38" step="0.5"><output id="dto"></output></label>
     <label>湿度 <input type="range" id="dh" min="20" max="90" step="1"><output id="dho"></output></label>
     <div class="notes">
@@ -340,27 +385,23 @@ const phone = (i) => `
     <div class="screen" data-i="${i}">
       <div class="notch"></div>
       <div class="views"><div class="track">
-        <div class="bgs"><div class="bg home"></div><div class="bg ac"><i class="heat"></i><i class="cool"></i><i class="dry"></i>${LIGHT(i)}</div></div>
+        <div class="bgs"><div class="bg home"><i class="heat"></i><i class="cool"></i><i class="dry"></i>${LIGHT(i + 'h')}</div><div class="bg ac"><i class="heat"></i><i class="cool"></i><i class="dry"></i>${LIGHT(i)}</div></div>
         <section class="view home" aria-label="室内">
           <div class="hero">
-          <div class="smoke">
-            <span class="puff"></span><span class="puff"></span><span class="puff"></span>
-            <div class="note card glass" role="status"><div class="msg"></div></div>
-          </div>
-          <div class="house">
-            <svg viewBox="0 0 300 250" aria-hidden="true">
-              <defs><linearGradient id="hf${i}" x1="0" y1="0" x2="0.4" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".4"/></linearGradient></defs>
-              <path d="M58 88L150 10L242 88V236H58Z" fill="url(#hf${i})" stroke="rgba(255,255,255,.9)" stroke-width="2"/>
-              <path class="line" d="M22 118L150 10L278 118M58 90V236H242V90M204 34H236V70"/>
-            </svg>
+          <div class="wall">
             <div class="in">
               <span class="label">室内温度</span>
               <div class="big"><b data-k="t"></b><sup>℃</sup></div>
               <div class="hum">${I.drop}湿度 <span data-k="h"></span>%</div>
             </div>
           </div>
+          <!-- <div class="dog"><img src="dog_asset.png" alt="犬"></div> -->
+          <span class="run" role="status">運転中</span>
+          <div class="talk">
+            <div class="note card glass" role="status"><div class="msg"></div></div>
           </div>
-          <button class="card glass mini" data-go="ac"><i class="dot"></i><span data-k="mini"></span>${I.chev}</button>
+          </div>
+          <!-- <button class="card glass mini" data-go="ac"><i class="dot"></i><span data-k="mini"></span>${I.chev}</button> -->
         </section>
         <section class="view ac" aria-label="エアコン設定">
           <div class="gauge">
@@ -443,7 +484,7 @@ function update() {
     sc.dataset.mode = S.mode;
     sc.classList.toggle('on', S.on);
     for (const [k,val] of Object.entries(v)) sc.querySelectorAll(`[data-k="${k}"]`).forEach(e => e.textContent = val);
-    const sm = sc.querySelector('.smoke'), msg = sc.querySelector('.msg');
+    const sm = sc.querySelector('.talk'), msg = sc.querySelector('.msg');
     if (alert && msg.dataset.v !== alert.html) { msg.innerHTML = alert.html; msg.dataset.v = alert.html; msg.className = 'msg ' + alert.m; }
     if (!alert) msg.dataset.v = '';
     sm.classList.toggle('show', !!alert);
