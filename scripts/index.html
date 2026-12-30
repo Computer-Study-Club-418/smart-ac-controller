@@ -1,11 +1,46 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Smart AC Controller</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
 </head>
 <body>
-    <h1>Hello, 418! It's Smart AC Controller Application!</h1>
+    <header>
+        <h1>Home</h1>
+        <button type="button" aria-label="設定">
+            <img src="../assets/icons/gear.svg" alt=""/>
+        </button>
+    </header>
+    <main>
+        <section class="home">
+            <p class="label">室内温度</p>
+            <p class="temp"><span id="temp">24.5</span>℃</p>
+            <p class="humidity"><img src="../assets/icons/drop.svg" alt=""/>湿度<span id="humidity">48</span>%</p>
+            <p id="run" class="run">運転中</p>
+            <div id="note" class="note">
+                <p id="note-text">室温が高めです</p>
+                <p id="note-mode">冷房</p>
+                <button id="quick-power" type="button" aria-label="冷房">
+                    <img src="../assets/icons/power.svg" alt=""/>
+                </button>
+            </div>
+        </section>
+        <section class="ac">
+            <p class="set-temp"><span id="set-temp">23.0</span>℃</p>
+            <button id="temp-down" type="button" aria-label="設定温度を下げる">
+                <img src="../assets/icons/minus.svg" alt=""/>
+            </button>
+            <button id="temp-up" type="button" aria-label="設定温度を上げる">
+                <img src="../assets/icons/plus.svg" alt=""/>
+            </button>
+            <p id="ac-state">停止中</p>
+            <button id="power" type="button" aria-label="エアコンの電源">
+                <img src="../assets/icons/power.svg" alt=""/>
+            </button>
+        </section>
+    </main>
 </body>
 </html>
