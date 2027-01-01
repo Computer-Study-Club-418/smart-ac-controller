@@ -9,13 +9,13 @@
 </head>
 <body>
     <header>
-        <h1>Home</h1>
-        <button type="button" aria-label="設定">
+        <h1 id="screen-title">Home</h1>
+        <button id="open-settings" type="button" aria-label="設定">
             <img src="../assets/icons/gear.svg" alt=""/>
         </button>
     </header>
     <main>
-        <section class="home">
+        <section class="home" id="home-screen">
             <p class="label">室内温度</p>
             <p class="temp"><span id="temp">24.5</span>℃</p>
             <p class="humidity"><img src="../assets/icons/drop.svg" alt=""/>湿度<span id="humidity">48</span>%</p>
@@ -28,7 +28,7 @@
                 </button>
             </div>
         </section>
-        <section class="ac">
+        <section class="ac" id="ac-screen">
             <p class="set-temp"><span id="set-temp">23.0</span>℃</p>
             <button id="temp-down" type="button" aria-label="設定温度を下げる">
                 <img src="../assets/icons/minus.svg" alt=""/>
@@ -45,5 +45,37 @@
             </button>
         </section>
     </main>
+    <nav>
+        <button id="tab-home" type="button" aria-label="室内">
+            <img src="../assets/icons/home.svg" alt=""/>
+        </button>
+        <button id="tab-ac" type="button" aria-label="エアコン">
+            <img src="../assets/icons/ac.svg" alt=""/>
+        </button>
+    </nav>
+    <div id="settings" role="dialog" aria-label="設定">
+        <h2>設定</h2>
+        <button id="close-settings" type="button" aria-label="閉じる">
+            <img src="../assets/icons/x.svg" alt=""/>
+        </button>
+        <p>温度の通知</p>
+        <button id="notify" type="button" aria-label="温度の通知">ON</button>
+        <p>低温の通知</p>
+        <button id="low-down" type="button" aria-label="低温の通知温度を下げる">
+            <img src="../assets/icons/minus.svg" alt="">
+        </button>
+        <span id="low">15</span>℃
+        <button id="low-up" type="button" aria-label="低温の通知温度を上げる">
+            <img src="../assets/icons/plus.svg" alt="">
+        </button>
+        <p>高温の通知</p>
+        <button id="high-down" type="button" aria-label="高温の通知温度を下げる">
+            <img src="../assets/icons/minus.svg" alt="">
+        </button>
+        <span id="high">32</span>℃
+        <button id="high-up" type="button" aria-label="高温の通知温度を上げる">
+            <img src="../assets/icons/plus.svg" alt="">
+        </button>
+    </div>
 </body>
 </html>
